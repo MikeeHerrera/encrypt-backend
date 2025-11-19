@@ -1,0 +1,15 @@
+{
+  "name": "voice-encrypt-backend",
+  "version": "1.0.0",
+  "main": "src/index.js",
+  "type": "commonjs",
+"scripts": {
+  "start:encrypt": "functions-framework --source=src/index.js --target=encryptNameFn --port=8080",
+  "start:decrypt": "functions-framework --source=src/index.js --target=decryptNameFn --port=8081",
+  "test": "node --security-revert=CVE-2023-46809 tests/encryption.test.js"
+},
+  "dependencies": {
+    "@google-cloud/functions-framework": "^4.0.0",
+    "functions-framework": "0.6.10"
+  }
+}
